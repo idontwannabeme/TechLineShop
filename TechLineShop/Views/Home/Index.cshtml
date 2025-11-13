@@ -1,0 +1,143 @@
+﻿@using TechLineShop.Models
+@model List<Product>
+@{
+    ViewData["Title"] = "TechLine - Главная";
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-laptop-code me-2"></i>TechLine
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/Home/Cart">
+                    <i class="fas fa-shopping-cart me-1"></i>Корзина
+                    @if (DataStore.Cart.Count > 0)
+                    {
+                            <span class="badge bg-danger ms-1">@DataStore.Cart.Sum(item => item.Quantity)</span>
+                    }
+                </a>
+                <a class="nav-link" href="/Home/TrackOrder">
+                    <i class="fas fa-truck me-1"></i>Отследить заказ
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Добро пожаловать в TechLine!</h1>
+            <p class="lead">Лучшая электроника по выгодным ценам с доставкой по всей стране</p>
+            <div class="mt-4">
+                <span class="badge bg-light text-dark me-2"><i class="fas fa-shipping-fast me-1"></i>Быстрая доставка</span>
+                <span class="badge bg-light text-dark me-2"><i class="fas fa-shield-alt me-1"></i>Гарантия качества</span>
+                <span class="badge bg-light text-dark"><i class="fas fa-headset me-1"></i>Поддержка 24/7</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог товаров -->
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="text-center mb-4">Популярные товары</h2>
+            </div>
+        </div>
+
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card product-card h-100">
+                            <div class="product-image">
+                            @if (product.Brand == "Apple")
+                            {
+                                        <i class="fab fa-apple brand-apple"></i>
+                            }
+                            else if (product.Brand == "Samsung")
+                            {
+                                        <i class="fas fa-mobile-alt brand-samsung"></i>
+                            }
+                            else if (product.Brand == "Sony")
+                            {
+                                        <i class="fas fa-headphones brand-sony"></i>
+                            }
+                            else
+                            {
+                                        <i class="fas fa-laptop"></i>
+                            }
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <div class="mb-2">
+                                    <span class="badge bg-primary mb-2">@product.Category</span>
+                                    <h5 class="product-title">@product.Name</h5>
+                                    <p class="product-brand">
+                                        <i class="fas fa-tag me-1"></i>@product.Brand
+                                    </p>
+                                    <p class="card-text text-muted small">@product.Description</p>
+                                </div>
+
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="product-price">@product.Price.ToString("C")</span>
+                                        <span class="product-stock">
+                                            <i class="fas fa-box me-1"></i>@product.StockQuantity шт.
+                                        </span>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <form method="post" action="/Home/AddToCart">
+                                            <input type="hidden" name="productId" value="@product.Id" />
+                                            <button type="submit" class="btn btn-primary w-100">
+                                                <i class="fas fa-cart-plus me-2"></i>В корзину
+                                            </button>
+                                        </form>
+                                        <a href="/Home/Product/@product.Id" class="btn btn-outline-secondary">
+                                            <i class="fas fa-info-circle me-2"></i>Подробнее
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            }
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-laptop-code me-2"></i>TechLine Shop</h5>
+                    <p>Ваш надежный партнер в мире технологий и электроники.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <h5>Контакты</h5>
+                    <p><i class="fas fa-phone me-2"></i>8-800-123-45-67</p>
+                    <p><i class="fas fa-envelope me-2"></i>support@techline.ru</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 TechLine Shop. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

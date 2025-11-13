@@ -1,0 +1,32 @@
+﻿@using TechLineShop.Models
+@model Order
+@{
+    ViewData["Title"] = "Статус заказа";
+}
+
+<div class="container">
+    <h2>Статус заказа</h2>
+
+    @if (Model == null)
+    {
+            <div class="alert alert-warning">
+                Заказ не найден. Проверьте номер заказа и email.
+            </div>
+            <a href="@Url.Action("TrackOrder")" class="btn btn-secondary">Назад</a>
+    }
+    else
+    {
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Заказ #@Model.Id</h5>
+                    <p><strong>Клиент:</strong> @Model.CustomerName</p>
+                    <p><strong>Дата заказа:</strong> @Model.OrderDate.ToString("dd.MM.yyyy HH:mm")</p>
+                    <p><strong>Статус:</strong> <span class="badge bg-primary">@Model.Status</span></p>
+                    <p><strong>Сумма:</strong> @Model.TotalAmount.ToString("C")</p>
+                    <p><strong>Адрес доставки:</strong> @Model.Address</p>
+                </div>
+            </div>
+
+            <a href="@Url.Action("Index")" class="btn btn-primary mt-3">Вернуться в магазин</a>
+    }
+</div>
